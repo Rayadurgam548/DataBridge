@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Sources - DataBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/index.html" class="brand">DataBridge <span>Simple Data Integration System</span></a>
+    <div class="nav-links">
+      <a href="/index.html">Dashboard</a>
+      <a href="/sources.html" class="active">Data Sources</a>
+      <a href="/import.html">Import Data</a>
+      <a href="/history.html">Import History</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Data Sources</h1>
+      <p>Manage public REST API endpoints and verify live connectivity.</p>
+    </div>
+
+    <div id="sources-alert" class="alert hidden"></div>
+
+    <section class="section section-grey">
+      <h2 class="section-title">Add Public REST API Source</h2>
+      <form onsubmit="handleAddSource(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="source-name">Source Name</label>
+            <input type="text" id="source-name" placeholder="e.g. JSONPlaceholder Posts" required />
+          </div>
+          <div class="form-group">
+            <label for="source-url">API URL</label>
+            <input type="url" id="source-url" placeholder="https://jsonplaceholder.typicode.com/posts" required />
+          </div>
+          <div class="form-group">
+            <label for="source-desc">Description</label>
+            <input type="text" id="source-desc" placeholder="Short description (optional)" />
+          </div>
+          <div>
+            <button type="submit" class="btn">Add Source</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Configured API Sources</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Endpoint URL</th>
+              <th>Status</th>
+              <th>Added On</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="sources-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>
+    loadSourcesPage();
+  </script>
+</body>
+</html>
+

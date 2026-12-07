@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Import History - DataBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/index.html" class="brand">DataBridge <span>Simple Data Integration System</span></a>
+    <div class="nav-links">
+      <a href="/index.html">Dashboard</a>
+      <a href="/sources.html">Data Sources</a>
+      <a href="/import.html">Import Data</a>
+      <a href="/history.html" class="active">Import History</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Import History</h1>
+      <p>Log of all data import runs, including record counts and API error messages.</p>
+    </div>
+
+    <div id="history-alert" class="alert hidden"></div>
+
+    <section class="section">
+      <div class="toolbar">
+        <h2 class="section-title" style="margin-bottom: 0;">Execution Log</h2>
+        <button type="button" class="btn btn-secondary btn-small" onclick="loadHistoryPage()">Refresh</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Data Source</th>
+              <th>Status</th>
+              <th>Fetched</th>
+              <th>Cleaned</th>
+              <th>Inserted</th>
+              <th>Error Message</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>
+    loadHistoryPage();
+  </script>
+</body>
+</html>
+

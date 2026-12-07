@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+venv/
+.venv/
+
+# Environment variables
+.env
+backend/.env
+
+# Database (local SQLite if used for tests)
+*.db
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+
