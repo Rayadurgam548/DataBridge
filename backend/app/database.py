@@ -5,9 +5,11 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 
 from app.config import DATABASE_URL
 
-# Ensure SQLAlchemy 2.1+ uses psycopg2-binary when a standard postgresql:// URL is provided
+# Ensure SQLAlchemy 2.x uses psycopg2-binary for both postgres:// and postgresql:// URLs
 db_url = DATABASE_URL
-if db_url.startswith("postgresql://"):
+if db_url.startswith("postgres://"):
+    db_url = db_url.replace("postgres://", "postgresql+psycopg2://", 1)
+elif db_url.startswith("postgresql://"):
     db_url = db_url.replace("postgresql://", "postgresql+psycopg2://", 1)
 
 # Use check_same_thread only if running tests with SQLite
